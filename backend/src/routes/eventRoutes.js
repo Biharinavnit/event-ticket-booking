@@ -4,8 +4,16 @@ const router = express.Router();
 
 const authMiddleware = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/authorizeRoles");
-const { createEvent } = require("../controllers/eventController");
 
+const {
+  createEvent,
+  getAllEvents,
+} = require("../controllers/eventController");
+
+// Public route: Get all upcoming events
+router.get("/", getAllEvents);
+
+// Admin-only route: Create event
 router.post(
   "/",
   authMiddleware,

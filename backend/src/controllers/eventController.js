@@ -1,6 +1,10 @@
 
 const pool = require("../config/database");
 
+// =========================================
+// 1. CREATE EVENT (ADMIN ONLY)
+// =========================================
+
 const createEvent = async (req, res) => {
   try {
     const {
@@ -116,4 +120,50 @@ const createEvent = async (req, res) => {
   }
 };
 
-module.exports = { createEvent };
+
+// =========================================
+// 2. GET ALL UPCOMING EVENTS
+// =========================================
+
+const getAllEvents = async (req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT
+        id,
+        event_code,
+        title,
+        description,
+        venue,
+        event_date,
+        ticket_price,
+        total_seats,
+        available_seats,
+        created_at
+       FROM events
+       WHERE event_date > NOW()
+       ORDER BY event_date ASC`
+    );
+
+    return res.status(200).json({
+      message: "Events retrieved successfully",
+      events: result.rows,
+    });
+
+  } catch (error) {
+    console.error("Get events error:", error.message);
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
+
+// =========================================
+// EXPORT CONTROLLERS
+// =========================================
+
+module.exports = {
+  createEvent,
+  getAllEvents,
+};
