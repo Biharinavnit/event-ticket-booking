@@ -160,10 +160,68 @@ const getAllEvents = async (req, res) => {
 
 
 // =========================================
+// 3. SEARCH UPCOMING EVENTS
+// =========================================
+
+const searchEvents = async (req, res) => {
+  try {
+    const { q } = req.query;
+
+    // 1. Validate search query
+    if (typeof q !== "string" || !q.trim()) {
+      return res.status(400).json({
+        message: "Search query is required",
+      });
+    }
+
+    // 2. Prepare search keyword
+    const searchTerm = `%${q.trim()}%`;
+
+    // 3. Search by title or venue
+    const result = await pool.query(
+      `SELECT
+        id,
+        event_code,
+        title,
+        description,
+        venue,
+        event_date,
+        ticket_price,
+        total_seats,
+        available_seats,
+        created_at
+       FROM events
+       WHERE event_date > NOW()
+         AND (
+           title ILIKE $1
+           OR venue ILIKE $1
+         )
+       ORDER BY event_date ASC`,
+      [searchTerm]
+    );
+
+    // 4. Send search results
+    return res.status(200).json({
+      message: "Events search completed successfully",
+      events: result.rows,
+    });
+
+  } catch (error) {
+    console.error("Search events error:", error.message);
+
+    return res.status(500).json({
+      message: "Internal server error",
+    });
+  }
+};
+
+
+// =========================================
 // EXPORT CONTROLLERS
 // =========================================
 
 module.exports = {
   createEvent,
   getAllEvents,
+  searchEvents,
 };

@@ -8,7 +8,10 @@ const authorizeRoles = require("../middleware/authorizeRoles");
 const {
   createEvent,
   getAllEvents,
+  searchEvents,
 } = require("../controllers/eventController");
+
+router.get("/search", searchEvents);
 
 // Public route: Get all upcoming events
 router.get("/", getAllEvents);
