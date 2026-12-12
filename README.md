@@ -177,6 +177,9 @@ Observed results:
 ### Admin Event Management Console
 ![Admin Manage Events](screenshots/04-admin-manage-events.jpg)
 
+### Upcoming Events (Admin Navigation & Updated Seat Count)
+![Upcoming Events Admin View](screenshots/05-upcoming-events-admin.jpg)
+
 ---
 
 ## My AI Usage
