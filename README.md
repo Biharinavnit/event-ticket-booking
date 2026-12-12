@@ -87,7 +87,7 @@ npm install
 cp .env.example .env
 ```
 Update `backend/.env` with your PostgreSQL credentials and a strong random `JWT_SECRET`.
-> **macOS Note:** macOS ControlCenter (AirPlay Receiver) listens on port `5000` by default, so `backend/.env.example` defaults to `PORT=5001`.
+> **macOS Note:** macOS ControlCenter (AirPlay Receiver) listens on port `5000` by default, so `backend/.env.example` defaults to `PORT=5050`.
 
 Sync database tables and seed the default admin account + sample upcoming events:
 ```bash
@@ -102,7 +102,7 @@ Start the backend server:
 ```bash
 npm run dev
 ```
-Backend API runs at `http://localhost:5001/api` (health check: `http://localhost:5001/api/health`).
+Backend API runs at `http://localhost:5050/api` (health check: `http://localhost:5050/api/health`).
 
 ### 3. Frontend Setup
 Open a second terminal:
