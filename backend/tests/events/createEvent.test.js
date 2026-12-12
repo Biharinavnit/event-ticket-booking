@@ -48,6 +48,7 @@ describe("POST /api/events - Create Event", () => {
       title: "JavaScript Developer Conference",
       description: "A developer conference",
       venue: "Noida",
+      category: "conference",
       event_date: "2099-06-15T10:00:00Z",
       ticket_price: 499,
       total_seats: 100,
@@ -64,6 +65,7 @@ describe("POST /api/events - Create Event", () => {
       event_code: "EVT001",
       title: "JavaScript Developer Conference",
       venue: "Noida",
+      category: "conference",
       total_seats: 100,
       available_seats: 100,
     });
@@ -249,6 +251,24 @@ describe("POST /api/events - Create Event", () => {
         venue: "Noida",
         event_date: "2099-06-15T10:00:00Z",
         ticket_price: "",
+        total_seats: 100,
+      });
+
+    expect(response.statusCode).toBe(400);
+  });
+
+  // TEST 12: Reject blank category when provided
+  test("rejects an empty category string when provided", async () => {
+    const response = await request(expressApp)
+      .post("/api/events")
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({
+        event_code: "EVT012",
+        title: "Test Event",
+        venue: "Noida",
+        category: "   ",
+        event_date: "2099-06-15T10:00:00Z",
+        ticket_price: 499,
         total_seats: 100,
       });
 
