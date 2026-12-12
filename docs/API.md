@@ -1,6 +1,6 @@
 # EventPulse REST API Reference
 
-Base URL (local default): `http://localhost:5050/api`
+Base URL (local default): `http://localhost:5005/api`
 
 All protected routes require an `Authorization: Bearer <token>` header returned by `POST /api/auth/login`.
 

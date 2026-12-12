@@ -6,7 +6,7 @@ require("dotenv").config({
 const app = require("./app");
 const pool = require("./config/database");
 
-const PORT = Number(process.env.PORT) || 5050;
+const PORT = Number(process.env.PORT) || 5005;
 
 let server;
 
