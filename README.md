@@ -165,11 +165,17 @@ Observed results:
 
 ## Screenshots
 
-Place captured application screenshots in [`screenshots/`](screenshots/) and preview the live flows locally at `http://localhost:5173`:
-- Upcoming Events & Multi-Criteria Search
-- Ticket Booking & Availability Update
-- My Bookings & Cancellation Confirmation
-- Admin Event Management Console
+### Upcoming Events & Ticket Booking
+![Upcoming Events Dashboard](screenshots/01-upcoming-events.jpg)
+
+### My Bookings (Confirmed, Cancelled & Cancellation Action)
+![My Bookings History](screenshots/02-my-bookings.jpg)
+
+### My Bookings Empty State
+![My Bookings Empty State](screenshots/03-my-bookings-empty.png)
+
+### Admin Event Management Console
+![Admin Manage Events](screenshots/04-admin-manage-events.jpg)
 
 ---
 
