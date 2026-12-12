@@ -196,4 +196,3 @@ Observed results:
 
 ### Reflection on Impact
 Using AI accelerated boilerplate scaffolding (React form components, modal shells, repetitive test matrix cases) while keeping focus on critical backend invariants such as atomic seat updates, price snapshots, and authorization boundaries. Having strict TDD tests and `oxlint` checks acted as an objective safety net to catch edge cases (such as case-insensitive import collisions on macOS and synchronous effect state warnings) early.
-# event-ticket-booking
